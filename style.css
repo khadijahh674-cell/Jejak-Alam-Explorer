@@ -1,0 +1,164 @@
+/* --- CSS: Accessibility & High Contrast Focus --- */
+:root {
+    --bg-color: #F0FDF4; /* Soft green */
+    --primary: #22C55E;  /* Bright green */
+    --secondary: #3B82F6; /* Bright blue */
+    --text-dark: #1F2937;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    touch-action: manipulation; /* Prevents double-tap zooming on tablets */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+    color: var(--primary);
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    background-color: #E5E7EB;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stations {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+/* Large touch targets for OKU students */
+.station-card {
+    background: var(--white);
+    border: 4px solid #D1D5DB;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.station-card:active {
+    transform: scale(0.95);
+}
+
+.station-card.completed {
+    border-color: var(--primary);
+    background-color: #DCFCE7;
+    opacity: 0.8;
+    pointer-events: none; /* Disable click after completion */
+}
+
+.icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* --- Modal (Popup) Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 24px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.action-btn {
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+    box-shadow: 0 5px 0px #2563EB;
+}
+
+.action-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 0px 0px #2563EB;
+}
+
+/* Celebration Animation Container */
+#celebration {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 8rem;
+    z-index: 200;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -60%) scale(1.2); }
+}

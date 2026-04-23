@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jejak Alam Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Jejak Alam Kita</h1>
+        <div class="progress-bar">
+            <span>Bintang Terkumpul: </span>
+            <span id="star-count">0</span> / 3 ⭐
+        </div>
+    </header>
+
+    <div class="stations">
+        <div class="station-card" id="station-1" onclick="openStation(1)">
+            <span class="icon">☀️💧</span>
+            Stesen 1: Keperluan Pokok
+        </div>
+        <div class="station-card" id="station-2" onclick="openStation(2)">
+            <span class="icon">😮‍💨</span>
+            Stesen 2: Udara Untuk Manusia
+        </div>
+        <div class="station-card" id="station-3" onclick="openStation(3)">
+            <span class="icon">🚰</span>
+            Stesen 3: Air Untuk Manusia
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-content">
+            <div id="modal-icon" class="icon"></div>
+            <h2 class="modal-title" id="modal-title">Tajuk Stesen</h2>
+            <p id="modal-desc" style="font-size: 1.2rem; color: #4B5563;">Arahan stesen.</p>
+            <button class="action-btn" onclick="completeStation()">Selesai & Kumpul Bintang! ⭐</button>
+        </div>
+    </div>
+
+    <div id="celebration">🎉🏆🎉</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
